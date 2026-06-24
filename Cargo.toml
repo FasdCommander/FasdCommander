@@ -1,0 +1,36 @@
+[package]
+name = "fasdcommander"
+version = "2.2.0"
+edition = "2021"
+authors = ["FasdCommander"]
+description = "FasdCommander - universal dual pane file manager"
+
+[[bin]]
+name = "fasdcommander"
+path = "src/main.rs"
+
+[dependencies]
+eframe = "0.28.1"
+egui = "0.28.1"
+egui_extras = { version = "0.28.1", features = ["all_loaders", "image"] }
+image = { version = "0.25", features = ["png", "jpeg", "gif", "bmp", "ico", "webp", "tiff"] }
+rfd = "0.14.1"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dirs = "5.0"
+chrono = "0.4"
+open = "5.1"
+trash = "5.0"
+regex = "1.10"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["winnt", "winbase", "fileapi", "winuser"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "unwind"
+strip = true
